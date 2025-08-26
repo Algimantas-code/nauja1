@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ book.title }}</h1>
+<p>Autorius: {{ book.author }}</p>
+<p>Metai: {{ book.year }}</p>
+<p>ISBN: {{ book.isbn }}</p>
+<p>Žanrai: {% for g in book.genres.all %} {{ g.name }} {% endfor %}</p>
+<p>Vidutinis įvertinimas: {{ avg_rating|default:"***" }}</p>
+<hr>
+{% if user.is_authenticated %}
+  <h3>Tavo įvertinimas</h3>
+  <form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Įvertinti</button>
+  </form>
+{% endif %}
+{% endblock %}

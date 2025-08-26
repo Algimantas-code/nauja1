@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Knygų katalogas{% endblock %}</title>
+</head>
+    <body>
+    {% if messages %}
+      <ul>
+        {% for msg in messages %}
+          <li>{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <nav>
+        <a href="{% url 'book_list' %}">Knygų sąrašas</a>
+    </nav>
+    <div>
+        <ul>
+            {% if user.is_authenticated %}
+        Sveiki, {{ user.username }}! Galite vertinti knygas.
+        <li>
+            <form method="post" action="{% url 'atsijungti' %}">
+                {% csrf_token %}
+                <button type="submit">Atsijungti</button>
+            </form>
+        </li>
+        {% else %}
+        Sveiki, svečias! Norint įvertinti knygą reikia prisijungti.
+        <li>
+        <a href = {% url 'register' %}>Registracija</a>
+        </li>
+        <li>
+        <a href = {% url 'prisijungti' %}>Prisijungti</a>
+        </li>
+        {% endif %} {% block content %}{% endblock %}
+        </ul>
+    </div>
+    </body>
+</html>

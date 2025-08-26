@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Knygų sąrašas book_list{% endblock %}
+
+{% block content %}
+
+<h1>Knygų sąrašas</h1>
+<h4>Paieška pagal: {{ query }} </h4>
+
+<form method="get" action="{% url "search" %}" >
+<input type="text" name="q" placeholder="Autorius arba žanras" value="{{ request.GET.q }}">
+<input type="number" name="year_from" placeholder="Nuo metų" value="{{ request.GET.q }}">
+<input type="number" name="year_to" placeholder="Iki metų" value="{{ request.GET.year_to }}">
+<button type="submit">Filtruoti</button>   Filtras pagal metus dar neveikia!!!
+
+{% for book in books %}
+  <li>
+    <a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a> –
+    {{ book.author }} ({{ book.year }})
+    | > Vid. reitingas: {{ book.avg_rating|default:"***" }} | > Žanrai:
+    {% for g in book.genres.all %}
+      {{ g.name }}{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+  </li>
+{% empty %}
+  <li>Nerasta knygų.</li>
+{% endfor %}
+</ul>
+
+{% if is_paginated %}
+  <div>
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}">« Atgal</a>
+    {% endif %}
+    Puslapis {{ page_obj.number }} iš {{ page_obj.paginator.num_pages }}
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}">Pirmyn »</a>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}
